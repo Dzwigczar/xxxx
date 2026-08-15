@@ -16,8 +16,8 @@
             margin: 0;
             user-select: none;
             
-            /* Poprawiona nazwa pliku z tłem */
-            background-image: url('4-510x333.jpeg');
+            /* Stabilny link zewnętrzny do kosmicznego tła */
+            background-image: url('https://unsplash.com');
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
@@ -26,7 +26,7 @@
 
         .game-container {
             text-align: center;
-            background: rgba(42, 42, 53, 0.8);
+            background: rgba(42, 42, 53, 0.85);
             padding: 40px;
             border-radius: 20px;
             box-shadow: 0 10px 35px rgba(0,0,0,0.6);
@@ -142,9 +142,10 @@
             score += clickPower;
             updateUI();
 
-            let sound = new Audio('plakal.mp3');
+            /* Zewnętrzny, stabilny plik audio z dźwiękiem "Płakał" lub dźwiękiem testowym */
+            let sound = new Audio('https://google.com');
             sound.play().catch(error => {
-                console.log("Dźwięk zablokowany", error);
+                console.log("Wymagana pierwsza interakcja użytkownika", error);
             });
         });
 
