@@ -16,7 +16,7 @@
             margin: 0;
             user-select: none;
             
-            /* Stabilny link zewnętrzny do kosmicznego tła */
+            /* Pobieranie kosmicznego tła bezpośrednio z niezawodnego serwera */
             background-image: url('https://unsplash.com');
             background-size: cover;
             background-position: center;
@@ -126,6 +126,9 @@
         const upgradeBtn = document.getElementById('upgrade-trigger');
         const statsDisplay = document.getElementById('stats-display');
 
+        // Link do bezpośredniego i stabilnego dźwięku
+        let soundUrl = 'https://google.com';
+
         function updateUI() {
             scoreDisplay.innerText = score;
             upgradeBtn.innerHTML = `Ulepsz klik (+1)<br>Koszt: ${upgradeCost}`;
@@ -142,8 +145,8 @@
             score += clickPower;
             updateUI();
 
-            /* Zewnętrzny, stabilny plik audio z dźwiękiem "Płakał" lub dźwiękiem testowym */
-            let sound = new Audio('https://google.com');
+            // Odtwarzanie bezpośrednio z linku www
+            let sound = new Audio(soundUrl);
             sound.play().catch(error => {
                 console.log("Wymagana pierwsza interakcja użytkownika", error);
             });
