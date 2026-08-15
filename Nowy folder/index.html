@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Płakał Clicker</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            user-select: none;
+            
+            /* Poprawiona nazwa pliku z tłem */
+            background-image: url('4-510x333.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        .game-container {
+            text-align: center;
+            background: rgba(42, 42, 53, 0.8);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.6);
+            backdrop-filter: blur(5px);
+            width: 320px;
+        }
+
+        .counter {
+            font-size: 3.5rem;
+            font-weight: bold;
+            color: #ff4757;
+            text-shadow: 0 0 15px rgba(255, 71, 87, 0.6);
+            margin-bottom: 30px;
+        }
+
+        .arcade-button {
+            width: 160px;
+            height: 160px;
+            background: radial-gradient(circle, #ff4757 0%, #ff2e44 100%);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            outline: none;
+            box-shadow: 
+                0 15px 0 #b31e2e, 
+                0 20px 20px rgba(0, 0, 0, 0.5), 
+                inset 0 4px 10px rgba(255, 255, 255, 0.4);
+            transition: all 0.05s ease;
+            margin-bottom: 40px;
+        }
+
+        .arcade-button:active {
+            transform: translateY(11px);
+            box-shadow: 
+                0 4px 0 #b31e2e, 
+                0 8px 10px rgba(0, 0, 0, 0.5), 
+                inset 0 4px 10px rgba(255, 255, 255, 0.4);
+        }
+
+        .upgrade-section {
+            border-top: 2px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+        }
+
+        .upgrade-btn {
+            background-color: #2ed573;
+            color: white;
+            font-weight: bold;
+            font-size: 1rem;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+            width: 100%;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+
+        .upgrade-btn:active {
+            transform: scale(0.98);
+        }
+
+        .upgrade-btn:disabled {
+            background-color: #4a4a5a;
+            color: #8a8a9a;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .stats-text {
+            font-size: 0.9rem;
+            color: #a4b0be;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="game-container">
+        <div class="counter" id="score-display">0</div>
+        <button class="arcade-button" id="click-trigger"></button>
+        <div class="upgrade-section">
+            <button class="upgrade-btn" id="upgrade-trigger" disabled>
+                Ulepsz klik (+1) <br> Koszt: 10
+            </button>
+            <div class="stats-text" id="stats-display">Moc kliknięcia: 1</div>
+        </div>
+    </div>
+
+    <script>
+        let score = 0;
+        let clickPower = 1; 
+        let upgradeCost = 10; 
+
+        const scoreDisplay = document.getElementById('score-display');
+        const clickBtn = document.getElementById('click-trigger');
+        const upgradeBtn = document.getElementById('upgrade-trigger');
+        const statsDisplay = document.getElementById('stats-display');
+
+        function updateUI() {
+            scoreDisplay.innerText = score;
+            upgradeBtn.innerHTML = `Ulepsz klik (+1)<br>Koszt: ${upgradeCost}`;
+            statsDisplay.innerText = `Moc kliknięcia: ${clickPower}`;
+
+            if (score >= upgradeCost) {
+                upgradeBtn.disabled = false;
+            } else {
+                upgradeBtn.disabled = true;
+            }
+        }
+
+        clickBtn.addEventListener('click', () => {
+            score += clickPower;
+            updateUI();
+
+            let sound = new Audio('plakal.mp3');
+            sound.play().catch(error => {
+                console.log("Dźwięk zablokowany", error);
+            });
+        });
+
+        upgradeBtn.addEventListener('click', () => {
+            if (score >= upgradeCost) {
+                score -= upgradeCost; 
+                clickPower += 1; 
+                upgradeCost = Math.round(upgradeCost * 2); 
+                updateUI();
+            }
+        });
+
+        updateUI();
+    </script>
+
+</body>
+</html>
