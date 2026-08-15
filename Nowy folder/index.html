@@ -16,8 +16,8 @@
             margin: 0;
             user-select: none;
             
-            /* Pobieranie kosmicznego tła bezpośrednio z niezawodnego serwera */
-            background-image: url('https://unsplash.com');
+            /* 1. MIEJSCE NA TWOJE TŁO: Wklej link między cudzysłowy */
+            background-image: url('https://www.druk-flag.pl/drukarnia-flag/wp-content/uploads/2019/05/4-1227x800.jpeg');
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
@@ -126,8 +126,8 @@
         const upgradeBtn = document.getElementById('upgrade-trigger');
         const statsDisplay = document.getElementById('stats-display');
 
-        // Link do bezpośredniego i stabilnego dźwięku
-        let soundUrl = 'https://google.com';
+        // 2. MIEJSCE NA TWÓJ DŹWIĘK: Wklej bezpośredni adres URL do pliku audio
+        let soundUrl = 'https://www.myinstants.com/media/sounds/plakal-quick.mp3';
 
         function updateUI() {
             scoreDisplay.innerText = score;
@@ -145,10 +145,10 @@
             score += clickPower;
             updateUI();
 
-            // Odtwarzanie bezpośrednio z linku www
+            // Odtwarzanie dźwięku z podanego adresu URL
             let sound = new Audio(soundUrl);
             sound.play().catch(error => {
-                console.log("Wymagana pierwsza interakcja użytkownika", error);
+                console.log("Audio wymaga interakcji ze stroną", error);
             });
         });
 
