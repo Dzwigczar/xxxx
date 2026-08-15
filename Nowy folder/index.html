@@ -16,8 +16,8 @@
             margin: 0;
             user-select: none;
             
-            /* 1. MIEJSCE NA TWOJE TŁO: Wklej link między cudzysłowy */
-            background-image: url('https://www.druk-flag.pl/drukarnia-flag/wp-content/uploads/2019/05/4-1227x800.jpeg');
+            /* Pełny link do Twojego obrazka na serwerze GitHub */
+            background-image: url('https://githubusercontent.com');
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
@@ -126,8 +126,8 @@
         const upgradeBtn = document.getElementById('upgrade-trigger');
         const statsDisplay = document.getElementById('stats-display');
 
-        // 2. MIEJSCE NA TWÓJ DŹWIĘK: Wklej bezpośredni adres URL do pliku audio
-        let soundUrl = 'https://www.myinstants.com/media/sounds/plakal-quick.mp3';
+        // Pełny, bezpośredni link do Twojego pliku dźwiękowego na GitHubie
+        let soundUrl = 'https://githubusercontent.com';
 
         function updateUI() {
             scoreDisplay.innerText = score;
@@ -145,10 +145,9 @@
             score += clickPower;
             updateUI();
 
-            // Odtwarzanie dźwięku z podanego adresu URL
             let sound = new Audio(soundUrl);
             sound.play().catch(error => {
-                console.log("Audio wymaga interakcji ze stroną", error);
+                console.log("Audio wymaga pierwszej interakcji", error);
             });
         });
 
